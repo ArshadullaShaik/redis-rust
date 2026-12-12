@@ -8,7 +8,7 @@ fn main() {
         match stream {
             Ok(mut stream) => {
                 println!("accepted new connection");
-                stream.write_all(b"thank you");
+                let x= stream.write_all(b"thank you");
             }
             Err(e) => {
                 println!("error: {}", e);

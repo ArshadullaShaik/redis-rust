@@ -1,7 +1,7 @@
 #![allow(unused_imports)]
 use std::net::TcpListener;
 use std::io::Write;
-use std::io::;
+use std::io::prelude::*;
 
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:6379").expect("Failed to bind to port");

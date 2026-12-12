@@ -16,10 +16,12 @@ fn main() {
                         Ok(_)=>{
                             let _= stream.write_all(b"+PONG\r\n");
                         }
-                    }Err(e) => {
+                     
+                    Err(e) => {
                             println!("error: {}", e);
                             break;
                         }
+                    }
             
             }
         

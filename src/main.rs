@@ -21,12 +21,12 @@ fn main() {
                             break;
                         }
             
-            }Err(e) => {
-                println!("error: {}", e);
             }
         
         }
-            
+            Err(e) => {
+                println!("error: {}", e);
+            }
         }
     }
 

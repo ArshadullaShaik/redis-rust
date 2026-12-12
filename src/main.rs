@@ -14,9 +14,12 @@ fn main() {
                     match stream.read(&mut buffer){
                         Ok(0) => break,
                         Ok(_)=>{
-                            let_= stream.write_all(b"+PONG\r\n");
+                            let _= stream.write_all(b"+PONG\r\n");
                         }
-                    }
+                    }Err(e) => {
+                            println!("error: {}", e);
+                            break;
+                        }
             
             }Err(e) => {
                 println!("error: {}", e);

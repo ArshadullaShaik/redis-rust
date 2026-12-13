@@ -25,13 +25,10 @@ fn main() {
                             break;
                         }
                     }}});
-            
-        
-                    
-            Err(e) => {
+         
+        }  Err(e) => {
                 println!("error: {}", e);
             }
-        }
     }
 
 }}

@@ -18,7 +18,7 @@ fn main() {
                         Ok(0) => break,
                         Ok(n)=>{
                             let mut received_data = &buffer[..n];
-                            let mut received_data = str::from_utf8_lossy(received_data).expect("Invalid UTF-8");
+                            let mut received_data = str::from_utf8(received_data).expect("Invalid UTF-8");
                             let parts: Vec<&str> = received_data.split("\r\n").collect();
                             println!("received data: {:?}", parts);
                             let _= stream.write_all(b"+PONG\r\n");

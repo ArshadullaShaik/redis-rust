@@ -19,9 +19,12 @@ fn main() {
                         Ok(n)=>{
                             let mut received_data = &buffer[..n];
                             let mut received_data = str::from_utf8(received_data).expect("Invalid UTF-8");
+                           
                             let parts: Vec<&str> = received_data.split("\r\n").collect();
-                            println!("received data: {:?}", parts);
-                            let _= stream.write_all(b"+PONG\r\n");
+                          if parts[1].eq_ignore_ascii_case("ECHO") 
+                            let _= stream.write_all(format!("+{}",parts[2]));
+                            else{
+                            let _= stream.write_all(b"+PONG\r\n");}
                         }
                      
                     Err(e) => {

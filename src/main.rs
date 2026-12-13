@@ -5,8 +5,8 @@ use std::io::prelude::*;
 use std::thread;
 
 fn main() {
-    let listener = TcpListener::bind("127.0.0.1:6379").expect("Failed to bind to port");
-    thread::spawn(move||for stream in listener.incoming(){
+   thread::spawn(move || let listener = TcpListener::bind("127.0.0.1:6379").expect("Failed to bind to port");
+    for stream in listener.incoming(){
         match stream {
             Ok(mut stream) => {
                 println!("accepted new connection");

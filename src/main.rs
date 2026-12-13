@@ -22,7 +22,7 @@ fn main() {
                            
                             let parts: Vec<&str> = received_data.split("\r\n").collect();
                           if parts[2].eq_ignore_ascii_case("ECHO") {
-                            let _= stream.write_all(format!("${}\r\n{}\r\n",parts[2].len(),parts[2]).as_bytes());}
+                            let _= stream.write_all(format!("${}\r\n{}\r\n",parts[4].len(),parts[4]).as_bytes());}
                             else{
                             let _= stream.write_all(b"+PONG\r\n");}
                         }

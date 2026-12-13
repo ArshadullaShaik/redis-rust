@@ -5,10 +5,12 @@ use std::io::prelude::*;
 use std::thread;
 
 fn main() {
-   thread::spawn(move || let listener = TcpListener::bind("127.0.0.1:6379").expect("Failed to bind to port");
+   let listener = TcpListener::bind("127.0.0.1:6379").expect("Failed to bind to port");
     for stream in listener.incoming(){
         match stream {
             Ok(mut stream) => {
+                thread::spawn(move ||{
+
                 println!("accepted new connection");
                 let mut buffer = [0; 1024];
                 loop{
@@ -23,14 +25,13 @@ fn main() {
                             break;
                         }
                     }
-            
             }
         
-        }
+        });
             Err(e) => {
                 println!("error: {}", e);
             }
         }
-    });
+    }
 
-}
+}}

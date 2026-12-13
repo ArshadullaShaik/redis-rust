@@ -24,10 +24,10 @@ fn main() {
                             println!("error: {}", e);
                             break;
                         }
-                    }
-            }
+                    }}});
+            
         
-        })
+                    
             Err(e) => {
                 println!("error: {}", e);
             }
